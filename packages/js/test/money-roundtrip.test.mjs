@@ -2,7 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as money from '../dist/esm/money.js';
 
-const amounts = [0, 5, 1000, 25000, 1500000, -750];
+const amounts = [
+  0, 1, -1, 10, -10,
+  100, -100, 999, 1000, 1500,
+  125000, -125000, 1000000, -1000000,
+  2500000, 12345678, -98765432,
+  100000000, 1500000000, -2000000000,
+];
 
 test('money.parse(format(n)) === n', () => {
   for (const amount of amounts) {
@@ -54,7 +60,8 @@ test('money.parse handles unusual inputs', () => {
 });
 
 // Currency-like letters in unexpected positions
-//assert.throws(() => money.parse('1F00'));
+assert.throws(() => money.parse('1F00'));
+
 test('money.parse rejects 1000ABC', () => {
   assert.throws(() => money.parse('1000ABC'));
 });
