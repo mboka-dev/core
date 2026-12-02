@@ -1,4 +1,3 @@
-
 {
   "function": "money.parse",
   "status": "active",
@@ -34,14 +33,19 @@
       "expected": 125000
     },
     {
-      "name": "dot as thousands separator",
+      "name": "dot as thousands separator rejected",
       "input": "1.500",
-      "expected": 1500
+      "expectedError": true
     },
     {
-      "name": "comma as thousands separator",
+      "name": "comma as thousands separator rejected",
       "input": "125,000",
-      "expected": 125000
+      "expectedError": true
+    },
+    {
+      "name": "ambiguous comma grouping rejected",
+      "input": "1,500",
+      "expectedError": true
     },
     {
       "name": "leading and trailing spaces",
@@ -55,7 +59,7 @@
     },
     {
       "name": "label F CFA",
-      "input": "125.000 F CFA",
+      "input": "125 000 F CFA",
       "expected": 125000
     },
     {
@@ -135,4 +139,3 @@
     }
   ]
 }
-

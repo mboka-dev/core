@@ -33,7 +33,7 @@ export function format(amount: number, options: FormatOptions = {}): string {
 
 /**
  * Parse a formatted CFA amount into an integer.
- * Supports thousands separators: spaces, dots and commas.
+ * Supports thousands separators: ordinary and non-breaking spaces.
  * Supports currency labels: FCFA, F CFA, CFA, F, XAF and francs.
  */
 export function parse(value: string): number {
@@ -61,7 +61,7 @@ const cleaned = input.replace(currencyPattern, '').trim();
   }
 
   // Determine the thousands separator.
-  const separators = unsigned.match(/[.,\s\u00A0\u202F]/g) ?? [];
+  const separators = unsigned.match(/[\s\u00A0\u202F]/g) ?? [];
   const uniqueSeparators = [...new Set(separators)];
 
   if (uniqueSeparators.length > 1) {
@@ -82,7 +82,7 @@ const cleaned = input.replace(currencyPattern, '').trim();
     throw new TypeError('money.parse received an invalid amount format');
   }
 
-  digits = unsigned.replace(/[.,\s\u00A0\u202F]/g, '');
+  digits = unsigned.replace(/[\s\u00A0\u202F]/g, '');
   } else if (!/^\d+$/.test(unsigned)) {
   throw new TypeError('money.parse received an invalid amount');
  }

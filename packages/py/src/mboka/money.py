@@ -46,7 +46,7 @@ def parse(value: str) -> int:
         raise TypeError("money.parse received an invalid amount")
 
     # Determine the thousands separator.
-    separators = re.findall(r"[.,\s\u00A0\u202F]", unsigned)
+    separators = re.findall(r"[\s\u00A0\u202F]", unsigned)
     unique_separators = set(separators)
 
     if len(unique_separators) > 1:
@@ -58,14 +58,14 @@ def parse(value: str) -> int:
 
     if separator:
         escaped_separator = re.escape(separator)
-        grouping_pattern = rf"\d{{1,3}}(?:{escaped_separator}\d{{3}})+"
+        grouping_pattern = rf"[0-9]{{1,3}}(?:{escaped_separator}[0-9]{{3}})+"
 
         if not re.fullmatch(grouping_pattern, unsigned):
             raise TypeError("money.parse received an invalid amount format")
 
-        digits = re.sub(r"[.,\s\u00A0\u202F]", "", unsigned)
+        digits = re.sub(r"[\s\u00A0\u202F]", "", unsigned)
 
-    elif not re.fullmatch(r"\d+", unsigned):
+    elif not re.fullmatch(r"[0-9]+", unsigned):
         raise TypeError("money.parse received an invalid amount")
 
     result = int(f"{sign}{digits}")
