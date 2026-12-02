@@ -47,12 +47,40 @@ money.format(125000)                        # '125 000 FCFA'
 df["ville"] = df["ville_saisie"].map(geo.normalize_name)
 ```
 
+## Analyse des montants en FCFA
+
+### `money.parse(value)`
+
+Convertit un montant saisi sous forme de texte en nombre entier.
+
+Exemples :
+
+```ts
+money.parse('125 000 FCFA'); // 125000
+money.parse('125 000 XAF');  // 125000
+money.parse('125000F');      // 125000
+money.parse('-1 500');       // -1500
+```
+
+**Formats acceptés :**
+- Les montants avec ou sans séparateur de milliers.
+- Les espaces ordinaires, insécables (U+00A0) et fines insécables (U+202F).
+- Les libellés facultatifs `FCFA`, `F CFA`, `CFA`, `F`, `XAF`, `franc` et `francs`, placés après le montant.
+- Les montants négatifs.
+
+**Formats refusés :**
+- Les points et virgules : `1.500`, `1,500`, `12.50`, `12,50`.
+- Les montants abrégés : `125k`.
+- Les valeurs non numériques ou mal groupées.
+
+Les points et les virgules sont volontairement refusés pour éviter toute ambiguïté entre séparateurs de milliers et séparateurs décimaux. Les montants doivent être exprimés en nombres entiers, éventuellement groupés par des espaces.
+
 ## Ce qui est disponible
 
 | Module | Fonction | Statut |
 |---|---|---|
 | `phone` | `parse`, `isValid`, `format` | v0.1 |
-| `money` | `format` | v0.1 |
+| `money` | `format`, `parse` | v0.1 |
 | `money` | `toWords` (montant en lettres) | en cours, voir les issues |
 | `geo` | `departements`, `communes`, `arrondissements`, `find` | v0.1 (exact), recherche floue en cours |
 | `text` | `normalize` | v0.1 |
